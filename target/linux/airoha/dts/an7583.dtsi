@@ -736,6 +736,23 @@
 			status = "disabled";
 		};
 
+		/* Clean-room xPON MAC node: top base 0x1fb60000, 0x8000 window. */
+		xpon_mac: ethernet@1fb60000 {
+			compatible = "airoha,an7583-xpon-mac";
+			reg = <0x0 0x1fb60000 0x0 0x8000>;
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "mac", "phy";
+			status = "disabled";
+		};
+
+		/* Clean-room PON PHY; enabled by a board once it replaces PCS. */
+		pon_phy: pon-phy@1faf0000 {
+			compatible = "airoha,an7583-pon-phy";
+			reg = <0x0 0x1faf0000 0x0 0x2000>;
+			status = "disabled";
+		};
+
 		pon_pcs: pcs@1fa08000 {
 			compatible = "airoha,an7583-pcs-pon";
 			reg = <0x0 0x1fa08000 0x0 0x1000>,

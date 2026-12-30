@@ -209,6 +209,9 @@
 		/* The 512 bytes after the bosa header contain per-device optical data. */
 		nvmem-cells = <&pon_calibration>;
 		nvmem-cell-names = "calibration";
+
+		/* Verified 1270/1577 nm optics only (1490 nm GPON OLT reads LOS=1). */
+		airoha,supported-modes = "xgpon", "xgspon", "epon-10g-1g", "epon-10g-10g";
 	};
 };
 

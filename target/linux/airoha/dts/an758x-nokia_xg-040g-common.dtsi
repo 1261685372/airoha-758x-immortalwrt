@@ -56,8 +56,9 @@
 	optical-front-end = <&en7572>;
 	/* GDM2 carries the PON GEM data plane on AN7581 and AN7583. */
 	data-path = <&gdm2>;
-	nvmem-cells = <&pon_serial>;
-	nvmem-cell-names = "pon-serial";
+	/* RI offset 0x3e holds the WAN MAC; the xPON netdev reads it at probe. */
+	nvmem-cells = <&macaddr_factory_3e 0>, <&pon_serial>;
+	nvmem-cell-names = "mac-address", "pon-serial";
 	status = "okay";
 };
 

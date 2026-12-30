@@ -161,7 +161,7 @@ define Device/nokia_xg-040g-md-common
 	kmod-phy-airoha-en8811h kmod-regulator-userspace-consumer \
 	kmod-usb-ledtrig-usbport kmod-usb3 automount \
 	kmod-airoha-en7572 kmod-airoha-xpon airoha-omcid airoha-common \
-	kmod-airoha-ifc-qos kmod-airoha-ppe-ext
+	kmod-airoha-ifc-qos kmod-airoha-ppe-ext kmod-airoha-npu
 endef
 
 define Device/nokia_xg-040g-md

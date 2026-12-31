@@ -370,6 +370,22 @@
 			reg = <0x0 0x1fbe3400 0x0 0xff>;
 		};
 
+		bus_mon: bus-monitor@1fa00000 {
+			compatible = "airoha,an7583-bus-mon";
+			reg = <0x0 0x1fa00000 0x0 0x200>;
+			interrupts = <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;
+			airoha,pbus-csr = <&pbus_csr>;
+			airoha,scu = <&scuclk>;
+			status = "okay";
+		};
+
+		dying_gasp: dying-gasp {
+			compatible = "airoha,an7583-dying-gasp";
+			interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
+			airoha,scu = <&scuclk>;
+			status = "disabled";
+		};
+
 		scuclk: system-controller@1fb00000 {
 			compatible = "airoha,an7583-scu", "syscon";
 			reg = <0x0 0x1fb00000 0x0 0x970>;

@@ -103,6 +103,47 @@
 	};
 };
 
+&npu {
+	/*
+	 * The mainline NPU node uses the vendor compatible "airoha,en7581-npu",
+	 * which the built-in vendor airoha-npu driver also matches.  The built-in
+	 * driver probes it first at boot and holds the device, so airoha_npu_clean.ko
+	 * never binds, its npu_probe never registers the "airoha_npu" netlink family,
+	 * and airoha-soc-ctl / LuCI lose the NPU status data.  Keep the mainline node
+	 * disabled and hand the NPU to the clean-room driver through its own node,
+	 * mirroring the XG2010G layout.
+	 */
+	status = "disabled";
+};
+
+&soc {
+	/* Clean-room OpenNPU host driver: an7581-npu is only matched by
+	 * airoha_npu_clean.ko; the mainline NPU node stays disabled.
+	 */
+	npu_clean: npu@1e800000 {
+		compatible = "airoha,an7581-npu";
+		reg = <0x0 0x1e800000 0x0 0x78000>;
+		interrupts = <GIC_SPI 125 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 118 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 119 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
+		memory-region = <&npu_binary>;
+		memory-region-names = "binary";
+		status = "okay";
+	};
+};
+
 &en7581_pinctrl {
 	gpio-ranges = <&en7581_pinctrl 0 13 50>;
 
